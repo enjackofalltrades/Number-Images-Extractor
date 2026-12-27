@@ -43,11 +43,11 @@ class App:
         self.current_image = None
         self.current_shape = (8, 8)
         self.data = None
-        
+
         self._setup_theme()
         self._build_ui()
         self.load_data()  # Default load
-        
+
         self.root.protocol("WM_DELETE_WINDOW", self._on_close)
         self.root.after(100, self._poll)
 
@@ -78,7 +78,7 @@ class App:
 
         ttk.Label(sidebar, text="GA SETTINGS", font=("Arial", 12, "bold")).pack(anchor="w", pady=(0, 5))
         self.settings = {}
-        for label, key, default in [("Population", "pop", 100), ("Generations", "gens", 800), 
+        for label, key, default in [("Population", "pop", 100), ("Generations", "gens", 800),
                                     ("Elitism", "elite", 5), ("Mutation", "mut", 0.02), ("Patience", "pat", 100)]:
             row = ttk.Frame(sidebar)
             row.pack(fill="x", pady=2)
@@ -91,7 +91,7 @@ class App:
         self.btn_train.pack(fill="x", pady=(20, 5))
         self.btn_stop = ttk.Button(sidebar, text="⏹ STOP", command=self.stop_ga, state="disabled")
         self.btn_stop.pack(fill="x", pady=5)
-        
+
         self.acc_var = tk.StringVar(value="Test Acc: -")
         ttk.Label(sidebar, textvariable=self.acc_var, font=("Arial", 14, "bold"), foreground=ACCENT).pack(pady=20)
 
@@ -102,7 +102,7 @@ class App:
         # Top: Image + Prediction
         top_frame = ttk.Frame(stage)
         top_frame.pack(fill="both", expand=True)
-        
+
         self.fig_img = Figure(figsize=(4, 4), dpi=100, facecolor=BG)
         self.ax_img = self.fig_img.add_subplot(111)
         self.ax_img.set_facecolor(BG)
@@ -176,12 +176,12 @@ class App:
         self.btn_train.configure(state="disabled")
         self.btn_stop.configure(state="normal")
         self.acc_var.set("Evolving...")
-        
+
         params = {k: v.get() for k, v in self.settings.items()}
         X_tr, y_tr = self.data["train"]
-        
+
         threading.Thread(target=self._worker, args=(params, X_tr, y_tr), daemon=True).start()
-    
+
     def stop_ga(self):
         self.stop_event.set()
         self.acc_var.set("Stopping...")
@@ -192,7 +192,7 @@ class App:
             if self.stop_event.is_set():
                 raise RuntimeError("stopped")
             self.q.put(("gen", entry, time.time() - t0))
-        
+
         try:
             best_flat, _ = run_ga(
                 self.nn, X_tr, y_tr,
@@ -233,13 +233,13 @@ class App:
         self.btn_train.configure(state="normal")
         self.btn_stop.configure(state="disabled")
         self.best_flat = best_flat
-        
+
         # Calculate test accuracy
         X_te, y_te = self.data["test"]
         acc = self.nn.accuracy(X_te, y_te, best_flat)
         self.acc_var.set(f"Test Acc: {acc:.1%}")
-        
-        name = "sklearn" if self.dataset_var.get().startswith("sklearn") else "uci"
+
+        name = self.dataset_var.get().split()[0]
         save_best_flat(best_flat, name, self.current_shape)
         self._display_sample()
 
@@ -260,7 +260,7 @@ class App:
             return
         path = filedialog.askopenfilename(filetypes=[("Images", "*.png *.jpg *.jpeg")])
         if not path: return
-        
+
         try:
             size = self.current_shape[0]
             # Your image_processor needs to take a target size argument
@@ -281,7 +281,7 @@ class App:
             flat = img_array.flatten()
             probs = self.nn.forward(flat, self.best_flat)
             pred = int(np.argmax(probs))
-            
+
             self.ax_pred.clear()
             colors = ["#4c72b0"] * 10
             colors[pred] = "#dd8452"

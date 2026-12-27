@@ -34,6 +34,5 @@ This trains on 5,000 MNIST images (population 200, up to 800 generations) and sa
 
 ## Known limitations
 
-- **Upload Photo** works only with the MNIST model, because images are always converted to 28x28.
+- **Upload Photo** follows the selected model, but the 8x8 scikit-learn model often misreads real handwriting. Use the MNIST model for photos.
 - The **uci** dataset option currently fails while loading.
-- Training MNIST from the app saves the weights under the wrong name, so they are not reloaded. Use `run_ga_digits.py` for MNIST.

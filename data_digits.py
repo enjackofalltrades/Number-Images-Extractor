@@ -30,13 +30,12 @@ def load_dataset(dataset_name, seed=0):
             X_tr, y_tr = X_tr[idx], y_tr[idx]
             return {"train": (X_tr, y_tr), "test": (X_te, y_te)}, shape
         case _:
-            valid = ("sklearn", "uci")
+            valid = ("sklearn", "uci", "MNIST")
             raise ValueError(f"Unknown dataset_name {dataset_name!r}. Expected one of: {', '.join(valid)}")
 
     X_tr, X_te, y_tr, y_te = train_test_split(
         X, y, test_size=0.2, random_state=seed, stratify=y
     )
-    
     dic = {"train": (X_tr, y_tr), "test": (X_te, y_te)}
 
     return dic, shape
