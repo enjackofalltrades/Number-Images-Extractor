@@ -17,10 +17,10 @@ try:
 except ImportError:
     Image = None
 
-from data_digits import load_dataset
-from digits_model import make_digits_net, load_best_flat, save_best_flat
-from ga import run_ga
-from image_processor import load_and_preprocess_image
+from neuro.data_digits import load_dataset
+from neuro.digits_model import make_digits_net, load_best_flat, save_best_flat
+from neuro.ga import run_ga
+from neuro.image_processor import load_and_preprocess_image
 
 # --- COLOR PALETTE (Dark Theme) ---
 BG = "#1e1e1e"

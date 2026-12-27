@@ -3,6 +3,8 @@ from scipy.ndimage import shift, rotate
 from sklearn.model_selection import train_test_split
 from pathlib import Path
 
+DATA = Path(__file__).resolve().parent.parent / "Data"
+
 def load_dataset(dataset_name, seed=0):
     X, y = [], []
     shape = (0, 0)
@@ -17,12 +19,12 @@ def load_dataset(dataset_name, seed=0):
             X = np.array([_augment_data(img, shape) for img in X])
         case "mnist":
             X_tr, y_tr, shape = _parse_mnist(
-                "./Data/MNIST/train-images-idx3-ubyte",
-                "./Data/MNIST/train-labels-idx1-ubyte"
+                DATA / "MNIST/train-images-idx3-ubyte",
+                DATA / "MNIST/train-labels-idx1-ubyte"
             )
             X_te, y_te, _ = _parse_mnist(
-                "./Data/MNIST/t10k-images-idx3-ubyte",
-                "./Data/MNIST/t10k-labels-idx1-ubyte"
+                DATA / "MNIST/t10k-images-idx3-ubyte",
+                DATA / "MNIST/t10k-labels-idx1-ubyte"
             )
 
             rng = np.random.default_rng(seed)
@@ -40,7 +42,7 @@ def load_dataset(dataset_name, seed=0):
 
     return dic, shape
 
-def _parse_csv_images(filepath="./Data/"):
+def _parse_csv_images(filepath=DATA):
     X, y = [], []
     folder = Path(filepath)
 

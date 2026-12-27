@@ -1,9 +1,9 @@
 import json
 import time
 import numpy as np
-from data_digits import load_dataset
-from digits_model import make_digits_net, save_best_flat
-from ga import run_ga
+from neuro.data_digits import load_dataset
+from neuro.digits_model import make_digits_net, save_best_flat
+from neuro.ga import run_ga
 
 def main():
     types = ["sklearn", "uci", "mnist"]
@@ -42,10 +42,10 @@ def main():
     print(f"TRAIN acc {tr_acc:.3f} | TEST acc {te_acc:.3f} | TEST loss {te_loss:.3f}")
 
     save_best_flat(best_flat, choose, shape)
-    with open("history_digits.json", "w") as f:
+    with open("results/history_digits.json", "w") as f:
         json.dump(history, f, indent=2)
 
-    print(f"Saved best_flat_{choose}_({shape[0]}x{shape[1]}).npy and history_digits.json")
+    print(f"Saved models/best_flat_{choose}_({shape[0]}x{shape[1]}).npy and results/history_digits.json")
     print("You can now click 'Reload evolved model' in the GUI.")
 
 if __name__ == "__main__":

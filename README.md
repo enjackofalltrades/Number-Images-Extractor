@@ -22,6 +22,17 @@ python gui.py
 
 The app opens with the 8x8 scikit-learn digits dataset and a saved model, so you can try **Random Test Digit** right away.
 
+## Project layout
+
+```
+gui.py              desktop app
+run_ga_digits.py    command-line training
+neuro/              neural network, genetic algorithm, data loading, image processing
+models/             saved weights
+results/            training history
+Samples/            test images
+```
+
 ## MNIST
 
 Download the four MNIST files, unzip them into `Data/MNIST/`, then either pick **mnist** in the app or train from the command line:

@@ -1,5 +1,5 @@
 import numpy as np
-from nn import NeuralNet, random_flat
+from neuro.nn import NeuralNet, random_flat
 from multiprocessing import Pool
 
 _WORKERS = {}

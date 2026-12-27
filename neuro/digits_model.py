@@ -1,0 +1,17 @@
+import os
+from pathlib import Path
+import numpy as np
+from neuro.nn import NeuralNet
+
+def make_digits_net(input_dim, hidden_dim=64, output_dim=10):
+    return NeuralNet(input_dim, hidden_dim, output_dim)
+
+MODELS = Path(__file__).resolve().parent.parent / "models"
+
+def save_best_flat(flat, dataset_name, shape):
+    np.save(MODELS / f"best_flat_{dataset_name}_({shape[0]}x{shape[1]}).npy", flat)
+
+def load_best_flat(dataset_name, shape):
+    if not os.path.exists(MODELS / f"best_flat_{dataset_name}_({shape[0]}x{shape[1]}).npy"):
+        return None
+    return np.load(MODELS / f"best_flat_{dataset_name}_({shape[0]}x{shape[1]}).npy")
